@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<div class="card">
+  <a href="{{ url_for('admin.manage') }}">Manage Users/Slots</a> |
+  <a href="{{ url_for('admin.export_bookings_csv') }}">Download CSV Report</a>
+</div>
+
+<div class="stats">
+  <div class="card"><strong>Total Slots:</strong> {{ stats.total_slots }}</div>
+  <div class="card"><strong>Occupied:</strong> {{ stats.occupied_slots }}</div>
+  <div class="card"><strong>Available:</strong> {{ stats.available_slots }}</div>
+  <div class="card"><strong>Occupancy:</strong> {{ stats.occupancy_percent }}%</div>
+  <div class="card"><strong>Active Bookings:</strong> {{ stats.active_bookings }}</div>
+  <div class="card"><strong>Completed:</strong> {{ stats.completed_bookings }}</div>
+  <div class="card"><strong>Revenue:</strong> Rs. {{ stats.total_revenue }}</div>
+</div>
+
+<h3>Recent Bookings</h3>
+<table class="table card">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>User ID</th>
+      <th>Slot</th>
+      <th>Vehicle</th>
+      <th>Status</th>
+      <th>Check-in Time</th>
+      <th>Checkout Time</th>
+      <th>Total</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for booking in recent_bookings %}
+      <tr>
+        <td>{{ booking.id }}</td>
+        <td>{{ booking.user_id }}</td>
+        <td>{{ booking.slot.slot_code }}</td>
+        <td>{{ booking.vehicle_number }} ({{ booking.vehicle_type|upper }})</td>
+        <td>{{ booking.status }}</td>
+        <td>{{ booking.checkin_time|format_ist }}</td>
+        <td>
+          {% if booking.checkout %}
+            {{ booking.checkout.checkout_time|format_ist }}
+          {% else %}
+            -
+          {% endif %}
+        </td>
+        <td>Rs. {{ booking.total_cost }}</td>
+        <td>
+          {% if booking.status == "active" %}
+            <form method="post" action="{{ url_for('booking.end_booking', booking_id=booking.id) }}">
+              <button type="submit">End</button>
+            </form>
+          {% else %}
+            -
+          {% endif %}
+        </td>
+      </tr>
+    {% else %}
+      <tr>
+        <td colspan="9">No bookings found.</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+

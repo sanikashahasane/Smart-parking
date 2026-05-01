@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin Login</h2>
+<div class="card">
+  <p class="muted">Only authorized admin can access panel.</p>
+  <form method="post" class="form">
+    <label>Email</label>
+    <input type="email" name="email" required>
+    <label>Password</label>
+    <input type="password" name="password" required>
+    <button type="submit">Login as Admin</button>
+  </form>
+</div>
+{% endblock %}
+

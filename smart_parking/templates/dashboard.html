@@ -1,0 +1,11 @@
+<div class="parking-lot">
+    <h2>Select Your Parking Slot</h2>
+    <div class="slots">
+        {% for slot in slots %}
+        <button class="slot {{ 'occupied' if slot.is_occupied else 'unoccupied' }}" data-slot-id="{{ slot.id }}">
+            {{ slot.label }}
+        </button>
+        {% endfor %}
+    </div>
+</div>
+<script src="/static/js/booking.js"></script>

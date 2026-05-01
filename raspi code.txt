@@ -1,0 +1,84 @@
+import RPi.GPIO as GPIO
+import time
+from RPLCD.i2c import CharLCD
+
+# ---------------- SETUP ----------------
+GPIO.setmode(GPIO.BCM)
+
+IR = 17
+TOUCH = 27
+LED_GREEN = 22
+LED_RED = 23
+BUZZER = 24
+
+GPIO.setup(IR, GPIO.IN)
+GPIO.setup(TOUCH, GPIO.IN)
+GPIO.setup(LED_GREEN, GPIO.OUT)
+GPIO.setup(LED_RED, GPIO.OUT)
+GPIO.setup(BUZZER, GPIO.OUT)
+
+lcd = CharLCD('PCF8574', 0x27)
+
+# ---------------- FUNCTIONS ----------------
+def lcd_msg(msg):
+    lcd.clear()
+    lcd.write_string(msg)
+
+def green():
+    GPIO.output(LED_GREEN, True)
+    GPIO.output(LED_RED, False)
+
+def red():
+    GPIO.output(LED_GREEN, False)
+    GPIO.output(LED_RED, True)
+
+def buzzer_on():
+    GPIO.output(BUZZER, True)
+
+def buzzer_off():
+    GPIO.output(BUZZER, False)
+
+# ---------------- MAIN ----------------
+try:
+    while True:
+
+        # Idle state
+        if not GPIO.input(IR):
+            lcd_msg("Slot Available")
+            green()
+            buzzer_off()
+
+        # Vehicle detected
+        else:
+            lcd_msg("Vehicle Detected")
+            green()
+            start = time.time()
+
+            while GPIO.input(IR):
+                duration = time.time() - start
+
+                # Assist mode
+                if GPIO.input(TOUCH):
+                    lcd_msg("Assist Mode")
+                    buzzer_on()
+                    time.sleep(1)
+                    buzzer_off()
+
+                # Wrong parking
+                elif duration > 5:
+                    lcd_msg("Adjust Vehicle")
+                    red()
+                    buzzer_on()
+
+            buzzer_off()
+            lcd_msg("Slot Occupied")
+            red()
+            time.sleep(2)
+
+        time.sleep(0.3)
+
+except KeyboardInterrupt:
+    print("Stopped")
+
+finally:
+    GPIO.cleanup()

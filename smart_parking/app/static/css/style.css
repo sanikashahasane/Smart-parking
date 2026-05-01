@@ -1,0 +1,166 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f6f8fb;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  background: #1f3a5f;
+  color: #fff;
+}
+
+.nav a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 12px;
+}
+
+.container {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 0 12px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.08);
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.form {
+  display: grid;
+  gap: 8px;
+}
+
+button {
+  width: fit-content;
+  padding: 8px 14px;
+  background: #1f3a5f;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.92;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid #ddd;
+}
+
+.flash {
+  padding: 10px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+}
+
+.flash.success {
+  background: #ddf5e5;
+}
+
+.flash.error {
+  background: #fde2e2;
+}
+
+.muted {
+  color: #5b6575;
+  margin-top: 0;
+}
+
+.badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.badge-success {
+  background: #ddf5e5;
+  color: #1f7a3f;
+}
+
+.badge-danger {
+  background: #fde2e2;
+  color: #b42318;
+}
+
+.busy-meter {
+  width: 120px;
+  height: 10px;
+  background: #e6e9ef;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.busy-meter span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #f4b400, #e86a17);
+}
+
+.parking-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(85px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.slot-btn {
+  text-align: center;
+  padding: 10px 8px;
+  border-radius: 8px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.slot-btn.available {
+  background: #1f7a3f;
+}
+
+.slot-btn.occupied {
+  background: #b42318;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.warning-popup {
+  position: fixed;
+  right: 20px;
+  top: 20px;
+  z-index: 9999;
+  background: #fde2e2;
+  color: #7a1f1f;
+  border: 1px solid #f7b0b0;
+  border-radius: 8px;
+  padding: 12px 14px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+.hidden {
+  display: none;
+}
+

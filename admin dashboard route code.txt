@@ -1,0 +1,6 @@
+@dashboard_bp.route("/dashboard")
+@login_required
+def home():
+    all_slots = Slot.query.all()
+    stats = _build_slot_stats(all_slots)
+    return render_template("dashboard.html", stats=stats, slots=all_slots)

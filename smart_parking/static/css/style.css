@@ -1,0 +1,32 @@
+.parking-lot {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 10px;
+    text-align: center;
+}
+.entry, .exit {
+    font-weight: bold;
+    padding: 10px;
+    background-color: #ccc;
+}
+.slots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+    gap: 5px;
+}
+.slot {
+    width: 50px;
+    height: 50px;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+}
+.slot.unoccupied {
+    background-color: green;
+}
+.slot.occupied {
+    background-color: red;
+}
+.slot.booked {
+    background-color: yellow;
+}

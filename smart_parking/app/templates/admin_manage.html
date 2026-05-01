@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin Management</h2>
+
+<div class="card">
+  <h3>Add Slot</h3>
+  <form method="post" action="{{ url_for('admin.add_slot') }}" class="form">
+    <label>Slot Code</label>
+    <input type="text" name="slot_code" placeholder="E.g. C6" required>
+    <label>Slot Type</label>
+    <select name="slot_type" required>
+      <option value="bike">Bike</option>
+      <option value="car">Car</option>
+      <option value="suv">SUV</option>
+    </select>
+    <label>Sensor Pin (optional)</label>
+    <input type="number" name="sensor_pin" min="0" placeholder="E.g. 17">
+    <button type="submit">Add Slot</button>
+  </form>
+</div>
+
+<div class="card">
+  <h3>Simulate Sensor Update</h3>
+  <p class="muted">
+    Use this during demo to mimic GPIO sensor check-in/check-out updates.
+  </p>
+  <form method="post" action="{{ url_for('admin.sensor_update') }}" class="form">
+    <label>Slot Code</label>
+    <input type="text" name="slot_code" placeholder="E.g. C2" required>
+    <label>Sensor State</label>
+    <select name="is_occupied" required>
+      <option value="occupied">Vehicle Present (Check-in)</option>
+      <option value="free">Vehicle Left</option>
+    </select>
+    <button type="submit">Apply Sensor Update</button>
+  </form>
+</div>
+
+<h3>Users</h3>
+<table class="table card">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Created</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for user in users %}
+      <tr>
+        <td>{{ user.id }}</td>
+        <td>{{ user.name }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.created_at|format_ist }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="4">No users found.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h3>Slots</h3>
+<table class="table card">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Code</th>
+      <th>Type</th>
+      <th>Occupied</th>
+      <th>Sensor Pin</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for slot in slots %}
+      <tr>
+        <td>{{ slot.id }}</td>
+        <td>{{ slot.slot_code }}</td>
+        <td>{{ slot.slot_type|upper }}</td>
+        <td>
+          {% if slot.is_occupied %}
+            <span class="badge badge-danger">Occupied</span>
+          {% else %}
+            <span class="badge badge-success">Available</span>
+          {% endif %}
+        </td>
+        <td>{{ slot.sensor_pin if slot.sensor_pin is not none else "-" }}</td>
+        <td>
+          <form method="post" action="{{ url_for('admin.toggle_slot', slot_id=slot.id) }}">
+            <button type="submit">
+              {% if slot.is_occupied %}Mark Free{% else %}Mark Occupied{% endif %}
+            </button>
+          </form>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6">No slots found.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+

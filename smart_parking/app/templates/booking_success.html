@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Booking Confirmed</h2>
+<div class="card">
+  <p><strong>Booking ID:</strong> {{ booking.id }}</p>
+  <p><strong>Slot:</strong> {{ booking.slot.slot_code }}</p>
+  <p><strong>Check-in Time:</strong> {{ booking.checkin_time|format_ist }}</p>
+  <p><strong>Vehicle:</strong> {{ booking.vehicle_number }} ({{ booking.vehicle_type|upper }})</p>
+  <p><strong>Hours:</strong> {{ booking.hours }}</p>
+  <p><strong>Total:</strong> Rs. {{ booking.total_cost }}</p>
+</div>
+{% endblock %}
+

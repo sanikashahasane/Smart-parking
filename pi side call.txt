@@ -1,0 +1,5 @@
+Invoke-RestMethod -Uri "http://127.0.0.1:5000/api/sensor/update" `
+  -Method Post `
+  -Headers @{ "X-API-KEY" = "smart-parking-pi-key" } `
+  -ContentType "application/json" `
+  -Body '{"slot_code":"B1","is_occupied":true}'

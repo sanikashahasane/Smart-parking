@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Smart Parking Home</h2>
+  <p class="muted">Check live availability, crowd trends, and day/night pricing before booking.</p>
+  {% if current_user.is_authenticated %}
+    <a href="{{ url_for('dashboard.home') }}"><button>Go to Dashboard</button></a>
+  {% else %}
+    <a href="{{ url_for('auth.login') }}"><button>Login to Book</button></a>
+    <a href="{{ url_for('auth.signup') }}"><button>Create Account</button></a>
+  {% endif %}
+</div>
+
+<h3>Live Slot Availability</h3>
+<div class="stats">
+  <div class="card"><strong>Total Slots:</strong> {{ stats.total }}</div>
+  <div class="card"><strong>Available:</strong> {{ stats.available }}</div>
+  <div class="card"><strong>Bike:</strong> {{ stats.bike_available }}</div>
+  <div class="card"><strong>Car:</strong> {{ stats.car_available }}</div>
+  <div class="card"><strong>SUV:</strong> {{ stats.suv_available }}</div>
+</div>
+
+<h3>Busy Time by Day (Based on Check-ins)</h3>
+<table class="table card">
+  <thead>
+    <tr>
+      <th>Day</th>
+      <th>Peak Time Slot</th>
+      <th>Bookings</th>
+      <th>Busyness</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in busy_by_day %}
+      <tr>
+        <td>{{ row.day }}</td>
+        <td>{{ row.peak_time }}</td>
+        <td>{{ row.bookings }}</td>
+        <td>
+          <div class="busy-meter">
+            <span style="width: {{ (row.bookings * 20) if row.bookings < 5 else 100 }}%"></span>
+          </div>
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h3>Pricing Chart (Day vs Night)</h3>
+<p class="muted">Day: 06:00-21:59 | Night: 22:00-05:59</p>
+<table class="table card">
+  <thead>
+    <tr>
+      <th>Vehicle</th>
+      <th>Day Rate (Rs/hr)</th>
+      <th>Night Rate (Rs/hr)</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in pricing_chart %}
+      <tr>
+        <td>{{ row.vehicle_type }}</td>
+        <td>{{ row.day_rate }}</td>
+        <td>{{ row.night_rate }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+

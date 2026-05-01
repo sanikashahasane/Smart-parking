@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Bookings</h2>
+<table class="table card">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Slot</th>
+      <th>Vehicle</th>
+      <th>Check-in</th>
+      <th>Hours</th>
+      <th>Total</th>
+      <th>Status</th>
+      <th>Checkout</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for booking in bookings %}
+      <tr>
+        <td>{{ booking.id }}</td>
+        <td>{{ booking.slot.slot_code }}</td>
+        <td>{{ booking.vehicle_number }}</td>
+        <td>{{ booking.checkin_time|format_ist }}</td>
+        <td>{{ booking.hours }}</td>
+        <td>Rs. {{ booking.total_cost }}</td>
+        <td>{{ booking.status }}</td>
+        <td>
+          {% if booking.checkout %}
+            {{ booking.checkout.checkout_time|format_ist }}
+          {% else %}
+            -
+          {% endif %}
+        </td>
+        <td>
+          {% if booking.status == "active" %}
+            <form method="post" action="{{ url_for('booking.end_booking', booking_id=booking.id) }}">
+              <button type="submit">End</button>
+            </form>
+          {% else %}
+            -
+          {% endif %}
+        </td>
+      </tr>
+    {% else %}
+      <tr>
+        <td colspan="9">No bookings yet.</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Book a Parking Slot</h2>
+<p class="muted">Rates: Bike Rs.20/hr, Car Rs.40/hr, SUV Rs.60/hr</p>
+
+<form method="post" class="card form" id="booking-form">
+  {% if selected_slot_code %}
+    <p><strong>Selected Slot:</strong> {{ selected_slot_code }}</p>
+    <input type="hidden" name="slot_code" value="{{ selected_slot_code }}">
+  {% endif %}
+
+  <label>Vehicle Type</label>
+  <select name="vehicle_type" id="vehicle_type" required>
+    <option value="">Select vehicle</option>
+    <option value="bike">Bike</option>
+    <option value="car">Car</option>
+    <option value="suv">SUV</option>
+  </select>
+
+  <label>Hours</label>
+  <input type="number" min="1" name="hours" id="hours" placeholder="E.g. 3" required>
+
+  <label>Vehicle Number</label>
+  <input type="text" name="vehicle_number" placeholder="MH12AB1234" required>
+
+  <p><strong>Total Cost:</strong> Rs. <span id="total_cost">0</span></p>
+  <p class="muted">Check-in starts when booking is confirmed or sensor marks slot occupied.</p>
+
+  <button type="submit">Book Now</button>
+</form>
+{% endblock %}
+
